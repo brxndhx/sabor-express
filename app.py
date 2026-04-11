@@ -2,7 +2,7 @@ import subprocess
 import os
 
 
-restaurantes = []
+restaurantes = ['Pizza', 'Sushi']
 
 
 def exibir_nome_programa():
@@ -43,13 +43,22 @@ def cadastrar_restaurante():
     main()
 
 
+def listrar_restaurantes():
+    limpar_tela()
+    print('Listrando os restaurantes já cadastrados.\n')
+    for restaurante in restaurantes:
+        print(f'Nome: {restaurante}\n')
+    input('\nPressione a tecla Enter para voltar ao menu principal.')
+    main()
+
+
 def escolher_opcao():
     try:
         opcao_escolhida = int(input('Escolha uma opção: '))
         if opcao_escolhida == 1:
             cadastrar_restaurante()
         elif opcao_escolhida == 2:
-            print('Listrar restaurantes')
+            listrar_restaurantes()
         elif opcao_escolhida == 3:
             print('Ativar restaurante')
         elif opcao_escolhida == 4:
