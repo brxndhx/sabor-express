@@ -14,27 +14,40 @@ def exibir_opcoes():
     print('4. Sair\n')
 
 
-def finalizar_app():
+def limpar_tela():
     comando = 'cls' if os.name == 'nt' else 'clear'
     subprocess.run(comando, shell=True)
+
+
+def finalizar_app():
+    limpar_tela()
     print('Finalizando...\n')
 
 
-def escolher_opcao():
-    opcao_escolhida = int(input('Escolha uma opção: '))
-    if opcao_escolhida == 1:
-        print('Cadastrar restaurante')
-    elif opcao_escolhida == 2:
-        print('Listrar restaurantes')
-    elif opcao_escolhida == 3:
-        print('Ativar restaurante')
-    elif opcao_escolhida == 4:
-        finalizar_app()
-    else:
-        print('Opção invalida!')
+def opcao_invalida():
+    print('Opção inválida!\n')
+    input('Pressione a tecla Enter para voltar ao menu principal.')
+    main()
 
+
+def escolher_opcao():
+    try:
+        opcao_escolhida = int(input('Escolha uma opção: '))
+        if opcao_escolhida == 1:
+            print('Cadastrar restaurante')
+        elif opcao_escolhida == 2:
+            print('Listrar restaurantes')
+        elif opcao_escolhida == 3:
+            print('Ativar restaurante')
+        elif opcao_escolhida == 4:
+            finalizar_app()
+        else:
+            opcao_invalida()
+    except:
+        opcao_invalida()
 
 def main():
+    limpar_tela()
     exibir_nome_programa()
     exibir_opcoes()
     escolher_opcao()
