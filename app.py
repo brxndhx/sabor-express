@@ -22,6 +22,11 @@ def limpar_tela():
     subprocess.run(comando, shell=True)
 
 
+def voltar_ao_menu():
+    input('\nPressione a tecla Enter para voltar ao menu principal.\n')
+    main()
+
+
 def finalizar_app():
     limpar_tela()
     print('Finalizando...\n')
@@ -29,8 +34,7 @@ def finalizar_app():
 
 def opcao_invalida():
     print('Opção inválida!\n')
-    input('Pressione a tecla Enter para voltar ao menu principal.')
-    main()
+    voltar_ao_menu()
 
 
 def cadastrar_restaurante():
@@ -39,8 +43,7 @@ def cadastrar_restaurante():
     nome_do_restaurante = input('Insira o nome do restaurante que deseja cadastrar: ')
     restaurantes.append(nome_do_restaurante)
     print(f'Restaurante {nome_do_restaurante} cadastrado com sucesso!')
-    input('\nPressione a tecla Enter para voltar ao menu principal.')
-    main()
+    voltar_ao_menu()
 
 
 def listrar_restaurantes():
@@ -48,8 +51,7 @@ def listrar_restaurantes():
     print('Listrando os restaurantes já cadastrados.\n')
     for restaurante in restaurantes:
         print(f'Nome: {restaurante}\n')
-    input('\nPressione a tecla Enter para voltar ao menu principal.')
-    main()
+    voltar_ao_menu()
 
 
 def escolher_opcao():
@@ -67,6 +69,7 @@ def escolher_opcao():
             opcao_invalida()
     except:
         opcao_invalida()
+
 
 def main():
     limpar_tela()
