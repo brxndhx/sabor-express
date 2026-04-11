@@ -28,8 +28,10 @@ def escolher_opcao():
         print('Listrar restaurantes')
     elif opcao_escolhida == 3:
         print('Ativar restaurante')
-    else:
+    elif opcao_escolhida == 4:
         finalizar_app()
+    else:
+        print('Opção invalida!')
 
 
 def main():
