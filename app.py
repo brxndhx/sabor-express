@@ -6,7 +6,7 @@ restaurantes = ['Pizza', 'Sushi']
 
 
 def exibir_nome_programa():
-    print('''𝕾𝖆𝖇𝖔𝖗 𝕰𝖝𝖕𝖗𝖊𝖘𝖘
+    exibir_subtitulo('''𝕾𝖆𝖇𝖔𝖗 𝕰𝖝𝖕𝖗𝖊𝖘𝖘
     ''')
 
 
@@ -17,9 +17,10 @@ def exibir_opcoes():
     print('4. Sair\n')
 
 
-def limpar_tela():
+def exibir_subtitulo(texto):
     comando = 'cls' if os.name == 'nt' else 'clear'
     subprocess.run(comando, shell=True)
+    print(texto)
 
 
 def voltar_ao_menu():
@@ -28,8 +29,7 @@ def voltar_ao_menu():
 
 
 def finalizar_app():
-    limpar_tela()
-    print('Finalizando...\n')
+    exibir_subtitulo('Finalizando...\n')
 
 
 def opcao_invalida():
@@ -38,8 +38,7 @@ def opcao_invalida():
 
 
 def cadastrar_restaurante():
-    limpar_tela()
-    print('Cadastrando novo restaurante\n')
+    exibir_subtitulo('Cadastrando novo restaurante\n')
     nome_do_restaurante = input('Insira o nome do restaurante que deseja cadastrar: ')
     restaurantes.append(nome_do_restaurante)
     print(f'Restaurante {nome_do_restaurante} cadastrado com sucesso!')
@@ -47,8 +46,7 @@ def cadastrar_restaurante():
 
 
 def listrar_restaurantes():
-    limpar_tela()
-    print('Listrando os restaurantes já cadastrados.\n')
+    exibir_subtitulo('Listrando os restaurantes já cadastrados.\n')
     for restaurante in restaurantes:
         print(f'Nome: {restaurante}\n')
     voltar_ao_menu()
@@ -72,7 +70,6 @@ def escolher_opcao():
 
 
 def main():
-    limpar_tela()
     exibir_nome_programa()
     exibir_opcoes()
     escolher_opcao()
