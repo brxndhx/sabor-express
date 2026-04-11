@@ -2,6 +2,9 @@ import subprocess
 import os
 
 
+restaurantes = []
+
+
 def exibir_nome_programa():
     print('''𝕾𝖆𝖇𝖔𝖗 𝕰𝖝𝖕𝖗𝖊𝖘𝖘
     ''')
@@ -30,11 +33,21 @@ def opcao_invalida():
     main()
 
 
+def cadastrar_restaurante():
+    limpar_tela()
+    print('Cadastrando novo restaurante\n')
+    nome_do_restaurante = input('Insira o nome do restaurante que deseja cadastrar: ')
+    restaurantes.append(nome_do_restaurante)
+    print(f'Restaurante {nome_do_restaurante} cadastrado com sucesso!')
+    input('\nPressione a tecla Enter para voltar ao menu principal.')
+    main()
+
+
 def escolher_opcao():
     try:
         opcao_escolhida = int(input('Escolha uma opção: '))
         if opcao_escolhida == 1:
-            print('Cadastrar restaurante')
+            cadastrar_restaurante()
         elif opcao_escolhida == 2:
             print('Listrar restaurantes')
         elif opcao_escolhida == 3:
