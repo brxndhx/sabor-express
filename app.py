@@ -2,7 +2,9 @@ import subprocess
 import os
 
 
-restaurantes = ['Pizza', 'Sushi']
+restaurantes = [{'nome':'Pizza do Rão', 'categoria':'Pizzaria', 'status':False},
+                {'nome':'Sushi da praça', 'categoria':'Japonesa', 'status':True},
+                {'nome':'Taurus', 'categoria':'Hamburgueria', 'status':False}]
 
 
 def exibir_nome_programa():
@@ -48,8 +50,18 @@ def cadastrar_restaurante():
 def listrar_restaurantes():
     exibir_subtitulo('Listrando os restaurantes já cadastrados.\n')
     for restaurante in restaurantes:
-        print(f'Nome: {restaurante}\n')
+        nome_restaurante = restaurante['nome']
+        categoria_restaurante = restaurante['categoria']
+        if restaurante['status'] == True:
+            status_restaurante = 'Sim'
+        else:
+            status_restaurante = 'Não'
+        print(f'Nome: {nome_restaurante} | Categoria: {categoria_restaurante} | Ativo? {status_restaurante}\n')
     voltar_ao_menu()
+
+
+def ativar_restaurante():
+    pass
 
 
 def escolher_opcao():
@@ -60,7 +72,7 @@ def escolher_opcao():
         elif opcao_escolhida == 2:
             listrar_restaurantes()
         elif opcao_escolhida == 3:
-            print('Ativar restaurante')
+            ativar_restaurante()
         elif opcao_escolhida == 4:
             finalizar_app()
         else:
