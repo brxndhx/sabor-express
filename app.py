@@ -42,7 +42,9 @@ def opcao_invalida():
 def cadastrar_restaurante():
     exibir_subtitulo('Cadastrando novo restaurante\n')
     nome_do_restaurante = input('Insira o nome do restaurante que deseja cadastrar: ')
-    restaurantes.append(nome_do_restaurante)
+    categoria = input(f'Insira o categoria do restaurante {nome_do_restaurante}: ')
+    dados_restaurante = {'nome':nome_do_restaurante, 'categoria':categoria, 'status':False}
+    restaurantes.append(dados_restaurante)
     print(f'Restaurante {nome_do_restaurante} cadastrado com sucesso!')
     voltar_ao_menu()
 
