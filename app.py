@@ -76,9 +76,8 @@ def alterar_estado_restaurante():
             else:
                 status_atual = 'desativado'
             print(f'Restaurante {nome_restaurante} foi encontrado e {status_atual} com sucesso!')
-
             break
-    if restaurante_encontrado == False:
+    if not restaurante_encontrado:
         print(f'Restaurante {nome_restaurante} não existe em nossa base de dados!')
     voltar_ao_menu()
 
