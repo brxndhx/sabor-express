@@ -15,7 +15,7 @@ def exibir_nome_programa():
 def exibir_opcoes():
     print('1. Cadastrar restaurante')
     print('2. Listrar restaurante')
-    print('3. Ativar restaurante')
+    print('3. Alterar status do restaurante')
     print('4. Sair\n')
 
 
@@ -62,8 +62,25 @@ def listrar_restaurantes():
     voltar_ao_menu()
 
 
-def ativar_restaurante():
-    pass
+def alterar_estado_restaurante():
+    exibir_subtitulo('Alterando status do restaurante\n')
+    nome_restaurante = input('Insira o nome do restaurante que deseja alterar o estado: ')
+    restaurante_encontrado = False
+
+    for restaurante in restaurantes:
+        if nome_restaurante == restaurante['nome']:
+            restaurante_encontrado = True
+            restaurante['status'] = not restaurante['status']
+            if restaurante['status'] == True:
+                status_atual = 'ativado'
+            else:
+                status_atual = 'desativado'
+            print(f'Restaurante {nome_restaurante} foi encontrado e {status_atual} com sucesso!')
+
+            break
+    if restaurante_encontrado == False:
+        print(f'Restaurante {nome_restaurante} não existe em nossa base de dados!')
+    voltar_ao_menu()
 
 
 def escolher_opcao():
@@ -74,11 +91,9 @@ def escolher_opcao():
         elif opcao_escolhida == 2:
             listrar_restaurantes()
         elif opcao_escolhida == 3:
-            ativar_restaurante()
+            alterar_estado_restaurante()
         elif opcao_escolhida == 4:
             finalizar_app()
-        else:
-            opcao_invalida()
     except:
         opcao_invalida()
 
